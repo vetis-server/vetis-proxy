@@ -23,7 +23,7 @@ runtime-tokio = [
 
 [dependencies]
 deboa = { version = "0.1.5-beta.7" }
-deboa-tokio = { version = "0.1.4-beta.8", optional = true }
+deboa-tokio = { version = "0.2.0", optional = true }
 serde = { version = "1.0.228", features = ["derive"] }
 typetag = "0.2.21"
 vetis = { version = "0.1.7-beta.6" }
