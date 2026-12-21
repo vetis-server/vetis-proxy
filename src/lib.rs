@@ -59,7 +59,7 @@ impl ProxyHookConfigBuilder {
             .target
             .is_empty()
         {
-            return Err(VetisError::Config(ConfigError::Hook(
+            return Err(VetisError::config(ConfigError::hook(
                 "Target cannot be empty".to_compact_string(),
             )));
         }
@@ -74,17 +74,18 @@ impl ProxyHookConfigBuilder {
 }
 
 /// Configuration for a proxy path.
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize, Debug)]
 pub struct ProxyHookConfig {
     matcher: Option<Box<dyn MatcherConfig>>,
     target: String,
 }
 
-#[typetag::serde(name = "rev-proxy")]
+#[typetag::serde(name = "proxy")]
 impl HookConfig for ProxyHookConfig {
-    fn matcher(&self) -> Option<&Box<dyn MatcherConfig>> {
+    fn matcher(&self) -> Option<&dyn MatcherConfig> {
         self.matcher
             .as_ref()
+            .map(|m| m.as_ref())
     }
 
     fn boxed_clone(&self) -> Box<dyn HookConfig> {

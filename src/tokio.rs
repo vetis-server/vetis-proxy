@@ -31,7 +31,7 @@ impl ProxyHook {
 }
 
 impl Hook for ProxyHook {
-    fn setup<'a>(&'a mut self) -> VetisFutureResult<'a, ()> {
+    fn init<'a>(&'a mut self) -> VetisFutureResult<'a, ()> {
         Box::pin(async move {
             let matcher = if let Some(matcher_config) = self
                 .config
