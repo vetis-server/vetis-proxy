@@ -2459,7 +2459,7 @@ dependencies = [
 
 [[package]]
 name = "vetis-proxy"
-version = "0.1.2-beta.2"
+version = "0.1.2-beta.3"
 dependencies = [
  "caramelo",
  "cel",
